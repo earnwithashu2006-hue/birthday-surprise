@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#180d35">
+<title>A Birthday Surprise for You ✨</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+:root{--pink:#ff75b5;--gold:#ffd77a;--lav:#b9a2ff;--ink:#fff8ff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:'DM Sans',sans-serif;background:radial-gradient(ellipse at 15% 10%,#512b7c 0,transparent 38%),radial-gradient(ellipse at 90% 80%,#5c245d 0,transparent 38%),linear-gradient(145deg,#100b2c,#241044 55%,#160b2e);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.24;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent)}
+#sky,.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.star{position:absolute;width:3px;height:3px;background:#fff;border-radius:50%;opacity:.7;animation:twinkle 2.5s infinite alternate}
+@keyframes twinkle{to{opacity:.15;transform:scale(.4)}}
+.wrap{width:min(720px,92vw);margin:0 auto;min-height:100vh;display:grid;place-items:center;padding:32px 0;position:relative;z-index:2}
+.panel{width:100%;text-align:center;padding:clamp(24px,6vw,48px);border:1px solid #ffffff27;border-radius:30px;background:linear-gradient(145deg,#ffffff14,#ffffff08);box-shadow:0 25px 90px #08031980,inset 0 1px #ffffff25;backdrop-filter:blur(16px);position:relative;overflow:hidden}
+.panel:before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:#ff83c51c;filter:blur(30px);top:-150px;right:-90px}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:.7rem;color:#e5cfff;font-weight:800}
+h1,h2{font-family:'Playfair Display',serif;line-height:1.12;margin:14px 0}
+h1{font-size:clamp(2.25rem,8vw,4.6rem);background:linear-gradient(100deg,#fff,#ffd8ee 45%,#ffe49a);color:transparent;background-clip:text}
+h2{font-size:clamp(1.8rem,6vw,3rem)}
+p{color:#f1e5ff;line-height:1.7}
+.sub{font-size:1.05rem;max-width:500px;margin:12px auto 25px}
+.gift{font-size:clamp(5rem,20vw,8rem);display:inline-block;filter:drop-shadow(0 15px 25px #ff65b766);animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-13px) rotate(4deg)}}
+.btn{border:0;border-radius:999px;padding:14px 23px;font:800 1rem 'DM Sans';color:#35143c;background:linear-gradient(100deg,#ffadd4,#ffe49a);box-shadow:0 9px 28px #ff75b54a;cursor:pointer;transition:.2s;min-height:49px}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.06)}
+.btn:active{transform:scale(.97)}
+.btn.secondary{background:#ffffff14;color:#fff;border:1px solid #ffffff35;box-shadow:none}
+input{width:min(100%,390px);padding:16px 20px;border-radius:16px;border:1px solid #ffffff4a;background:#160d31aa;color:white;font:600 1rem 'DM Sans';outline:none;text-align:center;margin:8px 0 18px}
+input:focus{border-color:#ffadd4;box-shadow:0 0 0 4px #ffadd426}
+input::placeholder{color:#d4c2e5}
+.hide{display:none!important}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px}
+.progress{height:7px;background:#ffffff20;border-radius:20px;overflow:hidden;margin:20px auto 25px;max-width:420px}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,#ff75b5,#ffd77a);border-radius:20px;transition:width .4s}
+.count{color:#e8d6ff;font-size:.82rem;font-weight:700}
+.question{font-size:clamp(1.45rem,5vw,2.4rem);min-height:110px;display:grid;place-items:center}
+.reaction{min-height:28px;color:#ffdbef;font-weight:700;margin-top:12px}
+.cake-area{perspective:900px;margin:26px auto 8px;height:245px;display:grid;place-items:end center;position:relative}
+.cake{position:relative;width:210px;height:150px;transform-style:preserve-3d;animation:cakeIn 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes cakeIn{from{transform:rotateX(35deg) translateY(90px) scale(.6);opacity:0}to{transform:rotateX(8deg) translateY(0) scale(1);opacity:1}}
+.layer{position:absolute;left:0;width:210px;border-radius:18px 18px 12px 12px;background:linear-gradient(90deg,#d94f91,#ff9bc8 48%,#d94f91);box-shadow:inset 0 -10px #a52c70,0 14px 18px #09051c66}
+.layer.bottom{height:62px;bottom:0}.layer.middle{height:52px;bottom:48px;left:17px;width:176px;background:linear-gradient(90deg,#8d62dc,#c5a0ff 48%,#8d62dc);box-shadow:inset 0 -9px #6841ad,0 10px 15px #09051c55}.layer.top{height:43px;bottom:88px;left:37px;width:136px;background:linear-gradient(90deg,#f4a64e,#ffe09a 48%,#f4a64e);box-shadow:inset 0 -8px #c77b35,0 8px 12px #09051c55}
+.icing{position:absolute;bottom:119px;left:37px;width:136px;height:14px;border-radius:50%;background:#fff0cc;box-shadow:0 5px #e9a2d0}
+.candle{position:absolute;bottom:130px;left:101px;width:9px;height:43px;border-radius:5px;background:repeating-linear-gradient(135deg,#fff 0 5px,#ff75b5 5px 10px);z-index:3}
+.flame{position:absolute;bottom:170px;left:99px;width:14px;height:21px;background:radial-gradient(ellipse at 50% 70%,#fff8a8 0 20%,#ffb02e 45%,#ff5b25 70%,transparent 72%);border-radius:50% 50% 45% 45%;filter:drop-shadow(0 0 12px #ffba39);animation:flicker .5s infinite alternate;transform-origin:bottom}
+@keyframes flicker{to{transform:rotate(7deg) scale(.85)}}
+.cake.blown .flame{display:none}
+.smoke{display:none;position:absolute;bottom:169px;left:96px;font-size:25px;animation:smoke 1.4s ease-out}
+.cake.blown .smoke{display:block}
+@keyframes smoke{to{transform:translateY(-50px) scale(1.7);opacity:0}}
+.plate{width:260px;height:22px;border-radius:50%;background:linear-gradient(#fff,#b9a2ff 55%,#7452a5);position:absolute;bottom:0;box-shadow:0 12px 25px #05031388}
+.wish{font-family:'Playfair Display',serif;font-size:clamp(1.35rem,4vw,2rem);line-height:1.5;color:#ffe4f2}
+.balloons{position:absolute;inset:0;pointer-events:none}
+.balloon{position:absolute;font-size:clamp(2rem,7vw,3.5rem);animation:float 4s ease-in-out infinite}
+.balloon:nth-child(1){left:4%;top:15%}.balloon:nth-child(2){right:5%;top:12%;animation-delay:-1s}.balloon:nth-child(3){left:12%;bottom:12%;animation-delay:-2s}.balloon:nth-child(4){right:12%;bottom:10%;animation-delay:-.5s}
+@keyframes float{50%{transform:translateY(-22px) rotate(8deg)}}
+.small{font-size:.8rem;color:#d7c5ed}
+.music{position:fixed;right:14px;bottom:14px;z-index:10}
+.music button{border:1px solid #ffffff45;background:#281544dd;color:white;border-radius:30px;padding:11px 15px;font-weight:700;backdrop-filter:blur(10px)}
+.conf{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:fall 3.5s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(780deg);opacity:.2}}
+.footer{margin-top:20px;font-size:.75rem;color:#c8b4df}
+@media(max-width:480px){.panel{border-radius:24px}.cake-area{transform:scale(.88);margin-top:5px;margin-bottom:0}.actions .btn{flex:1 1 135px}.music{right:9px;bottom:9px}.music button{font-size:.78rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="sky"></div><div class="confetti" id="confetti"></div>
+<div class="balloons" aria-hidden="true"><span class="balloon">🎈</span><span class="balloon">🎈</span><span class="balloon">🎈</span><span class="balloon">🎈</span></div>
+<div class="wrap">
+<section class="panel" id="welcome">
+  <div class="eyebrow">A little magic is waiting</div>
+  <div class="gift">🎁</div>
+  <h1>Surprise!</h1>
+  <p class="sub">Someone sent you a little birthday magic. Are you ready to unwrap it?</p>
+  <button class="btn" onclick="show('name')">Open Your Surprise ✨</button>
+  <div class="footer">Made with a little extra sparkle ✨</div>
+</section>
+
+<section class="panel hide" id="name">
+  <div class="eyebrow">Before the celebration</div>
+  <div class="gift" style="font-size:4rem">💌</div>
+  <h2>What should we call you?</h2>
+  <p class="sub">Your surprise is waiting to say hello!</p>
+  <input id="visitorName" maxlength="35" autocomplete="given-name" placeholder="Enter your name..." aria-label="Your name">
+  <div><button class="btn" onclick="start()">Let's Celebrate! 🎉</button></div>
+  <p class="small" id="nameError" role="alert"></p>
+</section>
+
+<section class="panel hide" id="celebrate">
+  <div class="eyebrow">Today is your special day</div>
+  <h1 id="birthdayTitle">Happy Birthday!</h1>
+  <p class="sub" id="birthdaySub">The world is a little brighter today because of you.</p>
+  <div class="cake-area">
+    <div class="plate"></div>
+    <div class="cake" id="cake">
+      <div class="layer bottom"></div><div class="layer middle"></div><div class="layer top"></div><div class="icing"></div>
+      <div class="candle"></div><div class="flame"></div><div class="smoke">☁️</div>
+    </div>
+  </div>
+  <p class="small">A little cake, a lot of wishes, and a whole lot of sparkle.</p>
+  <div class="actions"><button class="btn" onclick="show('wishes')">Open Your Birthday Card 💌</button></div>
+</section>
+
+<section class="panel hide" id="wishes">
+  <div class="eyebrow">A note just for you</div>
+  <div style="font-size:3rem">💖</div>
+  <h2>Dear <span class="person"></span>,</h2>
+  <p class="wish" id="typedWish"></p>
+  <p class="sub">May this new chapter bring you beautiful surprises, kind people, big smiles and dreams coming true.</p>
+  <button class="btn" onclick="show('candles')">One More Surprise 🕯️</button>
+</section>
+
+<section class="panel hide" id="candles">
+  <div class="eyebrow">Make a wish</div>
+  <h2><span class="person"></span>, this moment is yours ✨</h2>
+  <p class="sub">Take a deep breath, make a wish in your heart, and blow out your candles!</p>
+  <div class="cake-area">
+    <div class="plate"></div>
+    <div class="cake" id="wishCake">
+      <div class="layer bottom"></div><div class="layer middle"></div><div class="layer top"></div><div class="icing"></div>
+      <div class="candle"></div><div class="flame"></div><div class="smoke">☁️</div>
+    </div>
+  </div>
+  <button class="btn" id="blowBtn" onclick="blow()">Blow the Candles! 🎂</button>
+  <p class="reaction" id="wishResult" aria-live="polite"></p>
+  <div class="actions hide" id="afterBlow"><button class="btn" onclick="show('final')">See Your Final Surprise 🎉</button></div>
+</section>
+
+<section class="panel hide" id="final">
+  <div class="eyebrow">A whole universe of good wishes</div>
+  <div class="gift">🎉</div>
+  <h1 id="finalTitle">Happy Birthday!</h1>
+  <p class="wish">Stay happy, stay blessed and keep shining, <span class="person"></span>! ❤️</p>
+  <p class="sub">May your year ahead be filled with laughter, love, adventures and unforgettable memories.</p>
+  <div class="actions">
+    <button class="btn" onclick="replay()">Celebrate Again 🔁</button>
+    <button class="btn secondary" onclick="share()">Share This Surprise 🔗</button>
+  </div>
+  <p class="small" id="shareStatus" aria-live="polite"></p>
+</section>
+</div>
+
+<div class="music"><button id="musicBtn" onclick="toggleMusic()">♫ Play birthday music</button></div>
+<audio id="song" src="birthday.mp3" preload="none" loop></audio>
+
+<script>
+const screens=['welcome','name','celebrate','wishes','candles','final'];
+let guest='';
+function show(id){
+  screens.forEach(s=>document.getElementById(s).classList.toggle('hide',s!==id));
+  if(id==='celebrate'||id==='final')burst(90);
+  if(id==='wishes')typeWish();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function start(){
+  const field=document.getElementById('visitorName');
+  const value=field.value.trim();
+  if(!value){document.getElementById('nameError').textContent='Please enter your name to open your surprise ❤️';field.focus();return}
+  guest=value;
+  document.querySelectorAll('.person').forEach(el=>el.textContent=guest);
+  document.getElementById('birthdayTitle').textContent=`Happy Birthday, ${guest}! 🎂`;
+  document.getElementById('birthdaySub').textContent=`Today is all about you, ${guest}. Let the magic begin!`;
+  document.getElementById('finalTitle').textContent=`HAPPY BIRTHDAY, ${guest}! ❤️`;
+  document.getElementById('nameError').textContent='';
+  show('celebrate');
+}
+let typingTimer;
+function typeWish(){
+  clearInterval(typingTimer);
+  const message=`Wishing you the happiest birthday, ${guest}! May you always find reasons to smile, courage to follow your dreams, and people who make your heart feel at home. You deserve all the wonderful things life has to offer. Keep being wonderfully you! ❤️`;
+  const target=document.getElementById('typedWish');target.textContent='';
+  let i=0;typingTimer=setInterval(()=>{target.textContent+=message.charAt(i++);if(i>=message.length)clearInterval(typingTimer)},24);
+}
+function blow(){
+  document.getElementById('wishCake').classList.add('blown');
+  document.getElementById('wishResult').textContent='Your wish is on its way! ✨💫';
+  document.getElementById('blowBtn').disabled=true;
+  document.getElementById('blowBtn').textContent='Wish sent! 💖';
+  burst(150);
+  setTimeout(()=>document.getElementById('afterBlow').classList.remove('hide'),800);
+}
+function replay(){
+  guest='';document.getElementById('visitorName').value='';
+  document.getElementById('wishCake').classList.remove('blown');
+  document.getElementById('blowBtn').disabled=false;
+  document.getElementById('blowBtn').textContent='Blow the Candles! 🎂';
+  document.getElementById('wishResult').textContent='';
+  document.getElementById('afterBlow').classList.add('hide');
+  show('welcome');
+}
+async function share(){
+  const data={title:'A Birthday Surprise 🎂',text:'I made a little birthday surprise for you!',url:location.href};
+  const status=document.getElementById('shareStatus');
+  try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(location.href);status.textContent='Link copied! Send it to someone special 💖'}}
+  catch(e){if(e.name!=='AbortError')status.textContent='Copy the website link from your browser address bar.'}
+}
+const song=document.getElementById('song'),musicBtn=document.getElementById('musicBtn');
+async function toggleMusic(){
+  try{if(song.paused){await song.play();musicBtn.textContent='Ⅱ Pause birthday music'}else{song.pause();musicBtn.textContent='♫ Play birthday music'}}
+  catch(e){musicBtn.textContent='Music file not found — add birthday.mp3'}
+}
+song.addEventListener('error',()=>{musicBtn.textContent='♫ Add birthday.mp3 to play music'});
+function burst(amount=60){
+  const layer=document.getElementById('confetti');
+  const colors=['#ff75b5','#ffd77a','#b9a2ff','#7de8d5','#ffffff'];
+  for(let i=0;i<amount;i++){
+    const el=document.createElement('i');el.className='conf';
+    el.style.left=Math.random()*100+'%';el.style.background=colors[Math.floor(Math.random()*colors.length)];
+    el.style.animationDuration=(2.3+Math.random()*2.2)+'s';el.style.animationDelay=(Math.random()*.7)+'s';
+    el.style.transform=`rotate(${Math.random()*180}deg)`;
+    layer.appendChild(el);setTimeout(()=>el.remove(),5500);
+  }
+}
+const sky=document.getElementById('sky');
+for(let i=0;i<65;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';sky.appendChild(s)}
+document.getElementById('visitorName').addEventListener('keydown',e=>{if(e.key==='Enter')start()});
+</script>
+
+<script>
+/* Built-in celebration sounds: no MP3 file or download required. */
+(() => {
+  let audioCtx;
+  function ctx() {
+    if (!audioCtx) {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) return null;
+      audioCtx = new AudioContext();
+    }
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
+  }
+  function tone(freq, start, duration, type="sine", volume=0.12, endFreq=null) {
+    const c = ctx(); if (!c) return;
+    const osc = c.createOscillator(), gain = c.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, c.currentTime + start);
+    if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, c.currentTime + start + duration);
+    gain.gain.setValueAtTime(0.0001, c.currentTime + start);
+    gain.gain.exponentialRampToValueAtTime(volume, c.currentTime + start + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + start + duration);
+    osc.connect(gain); gain.connect(c.destination);
+    osc.start(c.currentTime + start); osc.stop(c.currentTime + start + duration + 0.03);
+  }
+  function noisePop() {
+    const c = ctx(); if (!c) return;
+    const length = Math.floor(c.sampleRate * 0.16);
+    const buffer = c.createBuffer(1, length, c.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i=0; i<length; i++) data[i] = (Math.random()*2-1) * Math.pow(1-i/length, 3);
+    const src = c.createBufferSource(), filter = c.createBiquadFilter(), gain = c.createGain();
+    src.buffer = buffer; filter.type = "highpass"; filter.frequency.value = 500;
+    gain.gain.value = 0.22; src.connect(filter); filter.connect(gain); gain.connect(c.destination);
+    src.start();
+  }
+  function sparkle() {
+    [660, 880, 1175, 1480].forEach((f,i) => tone(f, i*0.075, 0.22, "sine", 0.07));
+  }
+  function pop() { noisePop(); tone(520, 0, 0.12, "triangle", 0.07, 180); }
+  function tada() {
+    tone(523,0,0.22,"triangle",0.11); tone(659,0.18,0.24,"triangle",0.11);
+    tone(784,0.36,0.3,"triangle",0.12); tone(1047,0.58,0.55,"triangle",0.13);
+    sparkle();
+  }
+  function whoosh() {
+    tone(180,0,0.42,"sawtooth",0.045,720);
+    tone(260,0.08,0.36,"sine",0.05,980);
+  }
+
+  // Start with a gentle magical sound on the first interaction.
+  let started = false;
+  document.addEventListener("click", (event) => {
+    const el = event.target.closest("button");
+    if (!el) return;
+    const label = (el.innerText || el.getAttribute("aria-label") || "").toLowerCase();
+    if (!started) { started = true; sparkle(); }
+    if (/blow|candle|फूँक|bujha/.test(label)) { whoosh(); setTimeout(tada, 250); }
+    else if (/gift|open|surprise|start|शुरू/.test(label)) { sparkle(); setTimeout(pop, 160); }
+    else if (/replay|again|dobara|फिर/.test(label)) { tada(); }
+    else { pop(); }
+  }, true);
+
+  // Balloon/confetti clicks make a soft pop too.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest(".balloon, .confetti, [class*='balloon']")) pop();
+  }, true);
+})();
+</script>
+
+</body>
+</html>
